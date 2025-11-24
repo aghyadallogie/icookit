@@ -13,13 +13,40 @@ model User {
   password  String
   name      String
   location  Location
+  listings Listing[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@map("users")
 }
 
+model Listing {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  cuisine     String
+  dietary     Dietary
+  images      String[]
+  availablePortions    Int
+  price       Float
+  location    Location
+  pickupUntil DateTime
+  cookId      String   @db.ObjectId
+  cook        User     @relation(fields: [cookId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("listings")
+}
+
 type Location {
   type        String
   coordinates Float[]
+}
+
+enum Dietary {
+  VEGAN
+  VEGETARIAN
+  OMNIVORE
 }
